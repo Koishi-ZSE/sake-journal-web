@@ -1,3 +1,4 @@
+import { TastingEditor } from '../components/TastingEditor';
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Save, X, Trash2 } from 'lucide-react';
 import { SakeItem } from '../types';
@@ -904,17 +905,13 @@ export function EditSakePage({
 
         {/* 品飲筆記 */}
         <div className={sectionClass}>
-          <label className={labelClass}>
-            品飲筆記
-          </label>
-
-          <textarea
-            name="description"
+          <TastingEditor
+            history={allSake}
+            currentId={sake.id}
             value={formData.description}
             onChange={handleChange}
-            placeholder="記錄您對這款酒的感受..."
-            rows={5}
-            className={inputClass}
+            inputClass={inputClass}
+            labelClass={labelClass}
           />
         </div>
 
