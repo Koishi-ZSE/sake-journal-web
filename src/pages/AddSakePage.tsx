@@ -1,3 +1,4 @@
+import { TastingEditor } from '../components/TastingEditor';
 import React, { useState } from 'react';
 
 import { SakeItem } from '../types';
@@ -602,17 +603,12 @@ export function AddSakePage({
           </div>
 
           <div>
-            <label className={labelClass}>
-              品飲筆記
-            </label>
-
-            <textarea
-              name="description"
+            <TastingEditor
+              history={allSake}
               value={formData.description}
               onChange={handleChange}
-              placeholder="記錄您對這款酒的感受..."
-              rows={4}
-              className={inputClass}
+              inputClass={inputClass}
+              labelClass={labelClass}
             />
           </div>
         </div>
